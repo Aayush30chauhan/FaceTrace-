@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - FaceTrace AI</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --secondary: #1e40af;
+      --background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      --glass: rgba(255, 255, 255, 0.05);
+      --text-primary: rgba(255, 255, 255, 0.95);
+      --text-secondary: rgba(255, 255, 255, 0.7);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--background);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Header Styles */
+    header {
+      background: rgba(30, 41, 59, 0.95);
+      padding: 1.5rem 2rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Main Content */
+    .dashboard {
+      padding: 3rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Upload Section */
+    .upload-container {
+      background: var(--glass);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      margin: 2rem 0;
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .upload-container:hover {
+      transform: translateY(-5px);
+    }
+
+    .upload-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .upload-btn {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none;
+      padding: 1.2rem 2.5rem;
+      color: white;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+    }
+
+    .upload-btn input[type="file"] {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    /* Recent Searches */
+    .recent-searches {
+      margin-top: 4rem;
+    }
+
+    .search-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .search-card {
+      background: var(--glass);
+      border-radius: 15px;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .search-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .search-thumbnail {
+      width: 100%;
+      height: 200px;
+      border-radius: 10px;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .social-link {
+      color: var(--text-secondary);
+      transition: all 0.3s ease;
+      font-size: 1.5rem;
+    }
+
+    .social-link:hover {
+      color: var(--primary);
+      transform: scale(1.2);
+    }
+
+    /* Loading State */
+    .loader {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 1rem auto;
+    }
+
+    /* Error Message */
+    .error-message {
+      color: #ff4444;
+      text-align: center;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .dashboard {
+        padding: 2rem 1rem;
+      }
+
+      .upload-container {
+        padding: 2rem 1rem;
+      }
+
+      .search-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fas fa-robot"></i>
+        </div>
+        <h1>FaceTrace AI</h1>
+      </div>
+      <nav>
+        <a href="#" class="nav-link">History</a>
+        <a href="#" class="nav-link">Settings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="upload-container">
+      <div class="upload-wrapper">
+        <h2>Start New Search</h2>
+        <p class="upload-instruction">Upload a photo to begin facial recognition analysis</p>
+        <button class="upload-btn">
+          <i class="fas fa-cloud-upload-alt"></i> Choose Image
+          <input type="file" id="imageInput" accept="image/*">
+        </button>
+        <div class="loader" id="loader"></div>
+        <p class="error-message" id="errorMessage"></p>
+      </div>
+    </section>
+
+    <section class="recent-searches">
+      <h3>Recent Searches</h3>
+      <div class="search-grid" id="searchGrid">
+        <!-- Dynamic content will be inserted here -->
+        <div class="empty-state">
+          <p>No recent searches found. Upload an image to get started!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const imageInput = document.getElementById('imageInput');
+    const searchGrid = document.getElementById('searchGrid');
+    const loader = document.getElementById('loader');
+    const errorMessage = document.getElementById('errorMessage');
+
+    imageInput.addEventListener('change', async (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      // Validate file type
+      if (!file.type.startsWith('image/')) {
+        showError('Please upload a valid image file');
+        return;
+      }
+
+      loader.style.display = 'block';
+      errorMessage.style.display = 'none';
+
+      try {
+        const formData = new FormData();
+        formData.append('image', file);
+
+        const response = await fetch('http://localhost:5000/upload', {
+          method: 'POST',
+          body: formData,
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          addSearchResult(data);
+        } else {
+          showError(data.message || 'Analysis failed. Please try again.');
+        }
+      } catch (error) {
+        showError('Network error. Please check your connection.');
+      } finally {
+        loader.style.display = 'none';
+      }
+    });
+
+    function addSearchResult(data) {
+      const searchCard = document.createElement('div');
+      searchCard.className = 'search-card';
+      searchCard.innerHTML = `
+        <img src="${data.imageUrl}" class="search-thumbnail" alt="Search result">
+        <div class="search-meta">
+          <p class="search-date">${new Date().toLocaleDateString()}</p>
+          <div class="social-links">
+            ${data.socialMediaLinks.facebook ? 
+              `<a href="${data.socialMediaLinks.facebook}" class="social-link" target="_blank" rel="noopener">
+                <i class="fab fa-facebook"></i>
+              </a>` : ''}
+            ${data.socialMediaLinks.instagram ? 
+              `<a href="${data.socialMediaLinks.instagram}" class="social-link" target="_blank" rel="noopener">
+                <i class="fab fa-instagram"></i>
+              </a>` : ''}
+            ${data.socialMediaLinks.twitter ? 
+              `<a href="${data.socialMediaLinks.twitter}" class="social-link" target="_blank" rel="noopener">
+                <i class="fab fa-twitter"></i>
+              </a>` : ''}
+            ${data.socialMediaLinks.linkedin ? 
+              `<a href="${data.socialMediaLinks.linkedin}" class="social-link" target="_blank" rel="noopener">
+                <i class="fab fa-linkedin"></i>
+              </a>` : ''}
+          </div>
+        </div>
+      `;
+      searchGrid.insertAdjacentElement('afterbegin', searchCard);
+    }
+
+    function showError(message) {
+      errorMessage.textContent = message;
+      errorMessage.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FaceTrace AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    /* Existing CSS remains unchanged */
+
+    /* Custom Cursor */
+    body {
+      cursor: none; /* Hide default cursor */
+    }
+
+    .custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      background-color: #1e3a8a; /* Dark blue color */
+      border-radius: 50%;
+      pointer-events: none; /* Ensure it doesn't interfere with clicks */
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease-out, width 0.2s ease, height 0.2s ease;
+      z-index: 10000; /* Ensure it's above all other elements */
+    }
+
+    /* Cursor Animation on Hover */
+    .custom-cursor.hover {
+      width: 40px;
+      height: 40px;
+      background-color: rgba(30, 58, 138, 0.7); /* Slightly transparent */
+    }
+  </style>
+</head>
+<body>
+  <!-- Existing HTML remains unchanged -->
+
+  <!-- Custom Cursor Element -->
+  <div class="custom-cursor"></div>
+
+  <script>
+    // Existing JavaScript remains unchanged
+
+    // Custom Cursor Logic
+    const cursor = document.querySelector('.custom-cursor');
+
+    // Move the cursor with the mouse
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = `${e.pageX}px`;
+      cursor.style.top = `${e.pageY}px`;
+    });
+
+    // Add hover effect when hovering over interactive elements
+    const interactiveElements = document.querySelectorAll('a, button, .cta-btn, .feature-card, .testimonial-card');
+    interactiveElements.forEach((element) => {
+      element.addEventListener('mouseenter', () => {
+        cursor.classList.add('hover');
+      });
+      element.addEventListener('mouseleave', () => {
+        cursor.classList.remove('hover');
+      });
+    });
+  </script>
+</body>
+</html>

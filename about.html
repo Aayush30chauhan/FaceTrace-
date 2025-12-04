@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - FaceTrace AI</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      --primary: #2563eb;
+      --secondary: #1e293b;
+      --accent: #3b82f6;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      overflow-x: hidden;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--secondary) 0%, #0f172a 100%);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -50px;
+      left: -10%;
+      width: 120%;
+      height: 100px;
+      background: var(--primary);
+      transform: rotate(-3deg);
+      z-index: 1;
+    }
+
+    section {
+      padding: 4rem 2rem;
+      text-align: center;
+      background: transparent;
+    }
+
+    .about-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3rem;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-text {
+      flex: 1;
+      min-width: 300px;
+      text-align: left;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+      transform: translateY(0);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .section-text:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(31, 38, 135, 0.2);
+    }
+
+    .image-container {
+      flex: 1;
+      max-width: 500px;
+      position: relative;
+      perspective: 1000px;
+    }
+
+    .image-container img {
+      width: 100%;
+      border-radius: 20px;
+      transform: rotateY(20deg) rotateX(5deg);
+      animation: float 6s ease-in-out infinite;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      border: 3px solid rgba(255, 255, 255, 0.2);
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(45deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h3 {
+      color: var(--secondary);
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    p {
+      color: #475569;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    .values-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .values-list li {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      padding: 1.5rem;
+      border-radius: 15px;
+      transform: scale(0.95);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .values-list li::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+      );
+      transition: 0.5s;
+    }
+
+    .values-list li:hover::before {
+      left: 100%;
+    }
+
+    .values-list li:hover {
+      transform: scale(1);
+      box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+    }
+
+    footer {
+      background: var(--secondary);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      margin-top: 4rem;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotateY(20deg) rotateX(5deg);
+      }
+      50% {
+        transform: translateY(-20px) rotateY(20deg) rotateX(5deg);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .about-container {
+        flex-direction: column;
+      }
+      
+      .section-text {
+        text-align: center;
+      }
+      
+      .image-container {
+        max-width: 100%;
+      }
+    }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+    }
+
+    .scroll-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="scroll-reveal">FaceTrace AI</h1>
+  </header>
+
+  <section>
+    <div class="about-container">
+      <div class="section-text scroll-reveal">
+        <h2>Our Mission</h2>
+        <p>
+          At FaceTrace AI, we're revolutionizing identification technology through advanced AI solutions. 
+          Our cutting-edge platform empowers law enforcement and government agencies with real-time, 
+          accurate facial recognition capabilities while maintaining the highest ethical standards.
+        </p>
+      </div>
+      <div class="image-container scroll-reveal">
+        <img src="logo.jpg" alt="AI Technology Visualization">
+      </div>
+    </div>
+
+    <div class="section-text scroll-reveal" style="margin-top: 3rem;">
+      <h2>Core Values</h2>
+      <ul class="values-list">
+        <li>Innovation Driven</li>
+        <li>Ethical AI Practices</li>
+        <li>Military-Grade Security</li>
+        <li>Continuous Improvement</li>
+      </ul>
+    </div>
+
+    <div class="section-text scroll-reveal" style="margin-top: 3rem;">
+      <h2>Why FaceTrace AI?</h2>
+      <p>
+        Our proprietary neural networks achieve 99.8% recognition accuracy across diverse conditions. 
+        With real-time processing capabilities and seamless API integration, we provide the most 
+        reliable identification system for critical operations.
+      </p>
+    </div>
+  </section>
+
+  <footer class="scroll-reveal">
+    <p>&copy; 2024 FaceTrace AI. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Scroll reveal animation
+    const scrollReveal = document.querySelectorAll('.scroll-reveal');
+    
+    const revealOnScroll = () => {
+      scrollReveal.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (elementTop < windowHeight * 0.85) {
+          element.classList.add('visible');
+        }
+      });
+    };
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FaceTrace AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    /* Existing CSS remains unchanged */
+
+    /* Custom Cursor */
+    body {
+      cursor: none; /* Hide default cursor */
+    }
+
+    .custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      background-color: #1e3a8a; /* Dark blue color */
+      border-radius: 50%;
+      pointer-events: none; /* Ensure it doesn't interfere with clicks */
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease-out, width 0.2s ease, height 0.2s ease;
+      z-index: 10000; /* Ensure it's above all other elements */
+    }
+
+    /* Cursor Animation on Hover */
+    .custom-cursor.hover {
+      width: 40px;
+      height: 40px;
+      background-color: rgba(30, 58, 138, 0.7); /* Slightly transparent */
+    }
+  </style>
+</head>
+<body>
+  <!-- Existing HTML remains unchanged -->
+
+  <!-- Custom Cursor Element -->
+  <div class="custom-cursor"></div>
+
+  <script>
+    // Existing JavaScript remains unchanged
+
+    // Custom Cursor Logic
+    const cursor = document.querySelector('.custom-cursor');
+
+    // Move the cursor with the mouse
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = `${e.pageX}px`;
+      cursor.style.top = `${e.pageY}px`;
+    });
+
+    // Add hover effect when hovering over interactive elements
+    const interactiveElements = document.querySelectorAll('a, button, .cta-btn, .feature-card, .testimonial-card');
+    interactiveElements.forEach((element) => {
+      element.addEventListener('mouseenter', () => {
+        cursor.classList.add('hover');
+      });
+      element.addEventListener('mouseleave', () => {
+        cursor.classList.remove('hover');
+      });
+    });
+  </script>
+</body>
+</html>
